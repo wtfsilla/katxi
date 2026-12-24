@@ -1,7 +1,7 @@
 # katxi
 
 **A music player for Linux, with Apple Music and your own files.** Synced lyrics, an equalizer, a miniplayer, themes, and
-proper integration with KDE, GNOME and Hyprland. Made for Arch and CachyOS first.
+proper integration with KDE, GNOME and Hyprland. Made for all types of linux-based systems.
 
 [Español](docs/README.es.md)
 
