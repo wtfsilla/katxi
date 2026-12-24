@@ -54,7 +54,7 @@ from Google's servers. To update, do the same with the new version.
 katxi is made and tested mostly on Arch and CachyOS with KDE Plasma. It works the same on the others, but has seen less use.
 It is only for 64-bit Intel or AMD computers.
 
-### Build it yourself on Arch or CachyOS
+### Build it yourself on Arch based systems
 
 ```bash
 sudo pacman -S --needed base-devel git
