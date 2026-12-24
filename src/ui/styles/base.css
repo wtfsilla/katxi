@@ -1,0 +1,134 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--texto);
+  /* The desktop's typeface, unless another is chosen in Settings. */
+  font:
+    14px/1.45 var(--fuente, system-ui),
+    system-ui,
+    'Noto Sans',
+    sans-serif;
+  accent-color: var(--acento);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento-texto);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: var(--acento-relleno);
+  color: var(--sobre-acento);
+}
+
+/* With `scrollbar-color` Chromium draws arrows at the ends, and Breeze has none. */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--linea-fuerte) content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--texto-suave);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+code {
+  font:
+    0.93em ui-monospace,
+    'Hack',
+    monospace;
+  user-select: text;
+}
+
+.icono {
+  flex: none;
+}
+
+/*
+ * The window is a frame with cards inside: rail, screen and panel. Between them goes `--hueco`, which at zero
+ * leaves them joined, separated only by a line.
+ */
+.app {
+  display: grid;
+  height: 100%;
+  grid-template: var(--marco) minmax(0, 1fr) auto auto / auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'marco marco marco'
+    'riel pantalla panel'
+    'avisos avisos avisos'
+    'barra barra barra';
+}
+.tarjeta {
+  border-radius: var(--radio-panel);
+  background: var(--vista);
+  overflow: hidden;
+}
+:root[data-paneles='unidos'] .tarjeta {
+  border-top: 1px solid var(--linea);
+}
+
+#raiz {
+  height: 100%;
+}
+
+:root[data-animaciones='no'] :is(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,19 @@
+#compdef katxi
+local -a ordenes
+ordenes=(
+  'play:Play' 'pause:Pause' 'toggle:Play or pause' 'stop:Stop'
+  'next:Next' 'previous:Previous' 'seek:Go to a point' 'volume:Volume'
+  'mute:Mute' 'shuffle:Shuffle' 'repeat:Repeat' 'favorite:Add to favorites or remove' 'status:What is playing'
+  'open:Open an Apple Music link' 'show:Show the window'
+  'mini:Show or hide the miniplayer' 'quit:Quit' 'help:Help'
+)
+if ((CURRENT == 2)); then
+  _describe 'command' ordenes
+else
+  case $words[2] in
+    shuffle) compadd on off ;;
+    repeat) compadd off all one ;;
+    favorite) compadd on off ;;
+    status) compadd -- --json --follow ;;
+  esac
+fi

@@ -1,0 +1,518 @@
+/* ---------------------------------------------------------------- Playing */
+
+/*
+ * The cover rules: the window takes on its color. Only the hue is used; the mode sets the lightness, and that
+ * is why the text contrasts with any cover.
+ */
+.app[data-tinte] {
+  --fondo: oklch(from var(--tinte, #202326) var(--claridad-tinte) min(c, 0.075) h);
+  background: var(--fondo);
+  transition: background 0.5s;
+}
+/* On "Playing", the whole window. Everywhere else, only the frame: lists read better without color. */
+.app[data-tinte='todo'] {
+  --vista: transparent;
+  --superficie: oklch(from var(--tinte, #202326) calc(var(--claridad-tinte) + 0.07) min(c, 0.075) h);
+}
+/* The usual gray would fall short of contrast over a color. */
+.app[data-tinte='todo'],
+.app[data-tinte='marco'] :is(.marco, .riel, .barra) {
+  --texto-suave: color-mix(in oklab, var(--texto) var(--peso-suave), var(--fondo));
+}
+.relleno {
+  flex: 1;
+}
+
+.reproduciendo {
+  /* What fits in height, minus header, bar and the text below. */
+  --lado: min(calc(100vh - var(--marco) - var(--barra) - 218px), 46vw, 720px);
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  min-height: 0;
+  padding: 0 var(--margen) 12px;
+}
+.reproduciendo.sin-panel {
+  --lado: min(calc(100vh - var(--marco) - var(--barra) - 218px), 72vw, 860px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.reproduciendo-pista {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+.reproduciendo-caratula {
+  width: max(var(--lado), 160px);
+  height: max(var(--lado), 160px);
+  border-radius: calc(var(--radio-caratula) * 1.4);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.38);
+}
+.reproduciendo-texto {
+  width: max(var(--lado), 160px);
+  min-width: min(100%, 300px);
+  text-align: center;
+  user-select: text;
+}
+.reproduciendo-texto h1 {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.reproduciendo-texto p {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reproduciendo-texto h1 + p {
+  margin-top: 5px;
+}
+.reproduciendo-texto .nota {
+  font-size: 14px;
+}
+.reproduciendo-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+@media (width < 820px) {
+  .reproduciendo {
+    --lado: min(26vh, 40vw);
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 12px;
+  }
+  .reproduciendo.sin-panel {
+    --lado: min(calc(100vh - var(--marco) - var(--barra) - 218px), 66vw);
+  }
+  .reproduciendo:not(.sin-panel) .reproduciendo-pista {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .reproduciendo:not(.sin-panel) .reproduciendo-texto {
+    width: auto;
+    text-align: left;
+  }
+}
+
+/* ---------------------------------------------------------------- Side panel */
+
+.panel-lateral {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  width: clamp(290px, 27vw, 400px);
+  min-height: 0;
+  margin-right: var(--hueco);
+}
+:root[data-paneles='unidos'] .panel-lateral {
+  border-left: 1px solid var(--linea);
+}
+/* In a narrow window both do not fit: the panel takes the place of the screen. */
+@media (width < 760px) {
+  .panel-lateral {
+    grid-column: 2 / -1;
+    width: auto;
+  }
+  .app:not(:has(> .riel)) > .panel-lateral {
+    margin-left: var(--hueco);
+  }
+  .app:has(> .panel-lateral) > .pantalla {
+    display: none;
+  }
+}
+.panel-lateral > .encabezado {
+  justify-content: space-between;
+  padding: 12px 10px 8px 18px;
+}
+.panel-lateral h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.panel-vacio {
+  display: grid;
+  flex: 1;
+  gap: 14px;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- List and queue */
+
+.lista-virtual {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  outline: 0;
+}
+.lista-fila {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.cola-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 0 14px 4px 16px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.cola-elemento {
+  position: relative;
+  height: 100%;
+  padding: 0 8px;
+}
+.cola-cancion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 0 40px 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  text-align: left;
+}
+.cola-cancion:hover {
+  background: color-mix(in srgb, var(--texto) 8%, transparent);
+}
+.cola-caratula {
+  flex: none;
+  width: calc(var(--fila) - 14px);
+  height: calc(var(--fila) - 14px);
+  border-radius: min(var(--radio-caratula), 5px);
+}
+.cola-texto {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.cola-texto span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cola-texto span + span,
+.cola-cancion time {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.cola-cancion time {
+  font-variant-numeric: tabular-nums;
+}
+.suena .cola-cancion {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+}
+.suena .cola-cancion > .icono {
+  margin-right: -24px;
+  color: var(--acento-texto);
+}
+.pasada .cola-cancion > * {
+  opacity: 0.55;
+}
+.cola-quitar {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  translate: 0 -50%;
+}
+.cola-elemento:hover .cola-quitar,
+.cola-quitar:focus-visible,
+.cola-cancion:focus-visible + .cola-quitar {
+  opacity: 1;
+}
+.cola-elemento.antes::before,
+.cola-elemento.despues::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: var(--acento);
+}
+.cola-elemento.antes::before {
+  top: -1px;
+}
+.cola-elemento.despues::after {
+  bottom: -1px;
+}
+
+/* ---------------------------------------------------------------- Lyrics */
+
+.letras {
+  --cuerpo: 25px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.letras-pequena {
+  --cuerpo: 19px;
+}
+.letras-grande {
+  --cuerpo: 34px;
+}
+.panel-lateral .letras {
+  --cuerpo: 18px;
+}
+.panel-lateral .letras-grande {
+  --cuerpo: 22px;
+}
+.letra {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.letra-sincronizada {
+  --por-cantar: 0.5;
+  padding-block: 30vh;
+  font-size: var(--cuerpo);
+  font-weight: 700;
+  line-height: 1.3;
+  /* Lines fade out at the edges, where it is not time to read yet. */
+  mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent);
+}
+.letra-sincronizada li {
+  padding: 0.24em 0;
+  color: var(--texto);
+  opacity: var(--por-cantar);
+  transition: opacity 0.25s;
+}
+.letra-sincronizada li.pasada {
+  opacity: 0.42;
+}
+/* On a light background more ink is needed to read the same. */
+:root[data-modo='claro'] .letra-sincronizada {
+  --por-cantar: 0.62;
+}
+:root[data-modo='claro'] .letra-sincronizada li.pasada:not(:hover) {
+  opacity: 0.56;
+}
+.letra-sincronizada li.actual {
+  opacity: 1;
+}
+.cantado > span {
+  /* In four steps it looks the same as continuous, and costs half. */
+  animation: cantar 0.22s steps(4, end) both;
+  white-space: pre-wrap;
+}
+.cantado.en-pausa > span {
+  animation-play-state: paused;
+}
+@keyframes cantar {
+  from {
+    opacity: var(--por-cantar);
+  }
+}
+.letras-centro .letra-sincronizada,
+.letras-centro .letra-plana {
+  text-align: center;
+}
+.letras-centro .letra-sincronizada button {
+  text-align: center;
+}
+.letra-sincronizada button {
+  border-radius: 4px;
+  text-align: left;
+  text-wrap: balance;
+}
+.letra-sincronizada li:hover {
+  opacity: 0.85;
+}
+.letra-plana {
+  margin-top: 10px;
+  line-height: 1.75;
+  white-space: pre-line;
+  user-select: text;
+}
+.letra-pie {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 0 16px 4px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.letra-pie div {
+  display: flex;
+  align-items: center;
+}
+.letra-pie .boton-icono {
+  width: 28px;
+  height: 28px;
+}
+.letra-desfase {
+  min-width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- Menus and search */
+
+.ancla {
+  position: relative;
+}
+.menu {
+  position: absolute;
+  z-index: 10;
+  right: -60px;
+  bottom: calc(100% + 18px);
+  display: grid;
+  gap: 12px;
+  width: 270px;
+  padding: 16px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 7px;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+.menu h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.menu-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.menu-opciones .boton {
+  padding: 0 6px;
+  background: none;
+}
+.menu-opciones .boton:last-child {
+  grid-column: 1 / -1;
+}
+.menu-casilla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.velo {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: 11vh 20px 20px;
+  background: rgb(0 0 0 / 0.42);
+}
+.buscador {
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  max-height: 72vh;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-panel);
+  background: var(--fondo);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.buscador-entrada {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--linea);
+}
+.buscador-entrada input {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  outline: 0;
+}
+.buscador-entrada input::placeholder {
+  color: var(--texto-suave);
+}
+.buscador ul {
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+}
+.buscador-grupo {
+  padding: 8px 10px 4px;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+.buscador [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+}
+.buscador [aria-selected='true'] {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+}
+.buscador-imagen {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  border-radius: 3px;
+  color: var(--texto-suave);
+  overflow: hidden;
+}
+.buscador-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.buscador-texto {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.buscador-texto span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.buscador-texto span + span {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.buscador-ayuda {
+  flex: none;
+  padding: 8px 16px;
+  border-top: 1px solid var(--linea);
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+.buscador .panel-vacio {
+  min-height: 90px;
+}

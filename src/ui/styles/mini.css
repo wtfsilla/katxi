@@ -1,0 +1,131 @@
+/* With a cover, the background takes its color; the mode sets the lightness so that the text contrasts. */
+.mini {
+  --alto-barra: 100vh;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--alto-barra) minmax(0, 1fr);
+  height: 100vh;
+  background: oklch(from var(--tinte, var(--fondo)) var(--claridad-tinte) min(c, 0.07) h);
+  app-region: drag;
+  overflow: hidden;
+}
+.mini :is(button, input) {
+  app-region: no-drag;
+}
+.mini .caratula {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  overflow: hidden;
+}
+.mini .caratula img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mini-cuerpo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 10px 6px 12px;
+}
+.mini-texto {
+  padding-right: 52px;
+}
+.mini-texto p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mini-texto p:first-child {
+  font-weight: 600;
+}
+.mini-texto p + p {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.mini .transporte {
+  display: flex;
+  align-items: center;
+  margin-left: -8px;
+}
+.mini .boton-reproducir {
+  width: 34px;
+  height: 34px;
+}
+.mini .progreso {
+  --grosor: 3px;
+  position: absolute;
+  inset: auto 0 0 var(--alto-barra);
+  width: calc(100% - var(--alto-barra));
+  height: 12px;
+}
+.mini .progreso::-webkit-slider-runnable-track {
+  align-self: end;
+  border-radius: 0;
+}
+.mini .progreso::-webkit-slider-thumb {
+  opacity: 0;
+}
+.mini-ventana {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.mini:hover .mini-ventana,
+.mini-ventana:focus-within {
+  opacity: 1;
+}
+.mini-ventana .boton-icono {
+  width: 24px;
+  height: 24px;
+}
+
+/* Stretched: the cover takes up everything and the controls appear on approach. */
+@media (height >= 180px) {
+  .mini {
+    display: block;
+  }
+  .mini-caratula {
+    position: absolute;
+    inset: 0;
+  }
+  .mini-cuerpo {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 34px 14px 16px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.78) 45%);
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .mini-texto {
+    padding-right: 0;
+  }
+  .mini-texto p + p {
+    color: rgb(255 255 255 / 0.8);
+  }
+  .mini:hover .mini-cuerpo,
+  .mini-cuerpo:focus-within {
+    opacity: 1;
+  }
+  .mini .boton-reproducir {
+    background: #ffffff;
+    color: #000000;
+  }
+  .mini .progreso {
+    inset: auto 0 0;
+    width: 100%;
+  }
+  .mini-ventana .boton-icono {
+    background: rgb(0 0 0 / 0.55);
+    color: #ffffff;
+  }
+}

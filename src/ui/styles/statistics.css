@@ -1,0 +1,251 @@
+.estadisticas {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+  padding: 10px var(--margen) 28px;
+}
+.estadisticas h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- Figures */
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 44px;
+}
+.cifras div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.cifras dt {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.cifras dd {
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+/* ---------------------------------------------------------------- Bars */
+
+.graficas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 32px 44px;
+}
+@container pantalla (width < 760px) {
+  .graficas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.grafica {
+  margin: 0;
+}
+.grafica figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  margin-bottom: 10px;
+}
+.grafica output {
+  overflow: hidden;
+  color: var(--texto-suave);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grafica-cuerpo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+}
+.grafica-eje {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 150px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: right;
+}
+.grafica-barras {
+  display: flex;
+  height: 172px;
+  /* Three reference lines: the top, the middle and zero. */
+  background:
+    linear-gradient(var(--linea), var(--linea)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--linea), var(--linea)) 0 75px / 100% 1px no-repeat,
+    linear-gradient(var(--linea-fuerte), var(--linea-fuerte)) 0 149px / 100% 1px no-repeat;
+}
+/* The whole column reacts to the mouse, not just the bar: small ones can be pointed at too. */
+.grafica-columna {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  height: 150px;
+  padding: 0 1px;
+}
+.grafica-columna i {
+  width: 100%;
+  max-width: 26px;
+  border-radius: 4px 4px 0 0;
+  background: var(--acento);
+}
+.grafica-columna.senalada {
+  background: color-mix(in srgb, var(--texto) 7%, transparent);
+}
+.grafica-columna span {
+  position: absolute;
+  top: calc(100% + 7px);
+  color: var(--texto-suave);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------------------------------------------------------------- Most played */
+
+.listas-puestos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px 36px;
+}
+.puestos ol {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.puestos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+.puesto-numero {
+  width: 18px;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.puesto-imagen {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 3px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  overflow: hidden;
+}
+.puesto-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.puesto-texto {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.puesto-texto span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.puesto-texto span + span {
+  color: var(--texto-suave);
+  font-size: 12.5px;
+}
+.puesto-texto i {
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 0 3px 3px 0;
+  background: var(--acento);
+}
+.puesto-veces {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.estadisticas > .acciones {
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- Services (settings) */
+
+.servicio {
+  padding: 4px 0 20px;
+  border-bottom: 1px solid var(--linea);
+}
+.servicio:last-child {
+  border-bottom: 0;
+}
+.pasos {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 14px;
+  padding-left: 22px;
+  user-select: text;
+}
+.campo {
+  display: grid;
+  gap: 4px;
+  max-width: 420px;
+  margin-bottom: 10px;
+}
+.campo > span {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.fallo {
+  color: var(--negativo);
+}
+.cuenta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.cuenta > .icono {
+  color: var(--positivo);
+}
+.cuenta > span {
+  flex: 1;
+}
+.cuenta small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.enlace-web {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acento-texto);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

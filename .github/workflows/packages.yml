@@ -1,0 +1,102 @@
+name: Packages
+
+# Builds the packages for each distribution, installs them on a clean one and checks that katxi opens and
+# plays. Used when releasing, and also when anything in the packaging changes.
+on:
+  workflow_call:
+  push:
+    branches: [main]
+    paths: ['packaging/**', '.github/workflows/packages.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: AppImage, .deb and .rpm
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq rpm
+      - run: npm run package
+      - run: packaging/deb-rpm.sh
+      - run: npm run appimage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-packages
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+          if-no-files-found: error
+          compression-level: 0
+
+  # The main one: what makepkg installs on CachyOS is built and tested here.
+  arch:
+    name: Arch
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 20
+    steps:
+      - run: pacman -Syu --noconfirm --needed base-devel git xorg-server-xvfb
+      - uses: actions/checkout@v7
+      # makepkg refuses to run as root.
+      - name: makepkg
+        run: |
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+          chown -R builder .
+          cd packaging/arch
+          sudo -u builder makepkg -si --noconfirm
+      - run: packaging/smoke-test.sh --no-sandbox
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-arch
+          path: packaging/arch/*.pkg.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+
+  # On the machine itself, not in a container: this way Chromium's sandbox is tested too.
+  ubuntu:
+    name: Ubuntu
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: release-packages, path: packages }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ./packages/*.deb xvfb dbus
+      - run: packaging/smoke-test.sh
+
+  others:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Debian
+            image: debian:stable
+            install: apt-get update -qq && apt-get install -y -qq ./packages/*.deb xvfb dbus
+          - name: Fedora
+            image: fedora:latest
+            before: dnf install -y -q tar gzip
+            install: dnf install -y -q ./packages/*.rpm /usr/bin/Xvfb /usr/bin/dbus-run-session
+          - name: openSUSE
+            image: opensuse/tumbleweed:latest
+            before: zypper -n -q install tar gzip
+            install: zypper -n -q install --allow-unsigned-rpm ./packages/*.rpm && for p in xorg-x11-server-Xvfb dbus-1 dbus-1-daemon dbus-1-tools; do zypper -n -q install $p || true; done
+    steps:
+      - if: matrix.before
+        run: ${{ matrix.before }}
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: release-packages, path: packages }
+      - run: ${{ matrix.install }}
+      - run: bash packaging/smoke-test.sh --no-sandbox

@@ -1,0 +1,42 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=katxi
+GenericName=Music Player
+GenericName[es]=Reproductor de música
+GenericName[gl]=Reprodutor de música
+Comment=Listen to Apple Music and your own files
+Comment[es]=Escucha Apple Music y tus propios archivos
+Comment[gl]=Escoita Apple Music e os teus propios ficheiros
+Exec=katxi %U
+Icon=io.github.wtfsilla.katxi
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;player;audio;lyrics;
+Keywords[es]=música;reproductor;canciones;letras;sonido;
+Keywords[gl]=música;reprodutor;cancións;letras;son;
+MimeType=audio/flac;audio/mpeg;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/mp4;audio/x-m4a;audio/aac;audio/x-wav;audio/vnd.wave;audio/x-aiff;audio/x-wavpack;audio/x-ape;audio/x-musepack;audio/x-dsf;audio/x-mpegurl;application/vnd.apple.mpegurl;x-scheme-handler/itms;x-scheme-handler/itmss;x-scheme-handler/music;x-scheme-handler/musics;
+StartupNotify=true
+StartupWMClass=io.github.wtfsilla.katxi
+SingleMainWindow=true
+Actions=alternar;siguiente;mini;
+
+[Desktop Action alternar]
+Name=Play or Pause
+Name[es]=Reproducir o pausar
+Name[gl]=Reproducir ou pausar
+Icon=media-playback-start
+Exec=katxi toggle
+
+[Desktop Action siguiente]
+Name=Next Song
+Name[es]=Siguiente canción
+Name[gl]=Seguinte canción
+Icon=media-skip-forward
+Exec=katxi next
+
+[Desktop Action mini]
+Name=Miniplayer
+Name[es]=Miniplayer
+Name[gl]=Minirreprodutor
+Exec=katxi mini

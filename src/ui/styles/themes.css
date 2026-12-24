@@ -1,0 +1,299 @@
+/*
+ * Palettes. `breeze` is the reference (colors from KDE's Breeze); the others redefine the same variables.
+ * They go by attribute and not by `:root` so that the samples in Settings use exactly the same colors. The
+ * accent may come from the desktop.
+ */
+:root,
+[data-tema] {
+  --fondo: #202326;
+  --vista: #141618;
+  --superficie: #292c30;
+  --texto: #fcfcfc;
+  --texto-suave: #a9b1b9;
+  --linea: rgb(255 255 255 / 0.11);
+  --linea-fuerte: rgb(255 255 255 / 0.24);
+  --acento: #3daee9;
+  --sobre-acento: #14181b;
+  --positivo: #45c67e;
+  --negativo: #f0707b;
+  --neutro: #f9a14c;
+  --sombra: 0 8px 28px rgb(0 0 0 / 0.42);
+  --mezcla-acento: white 18%;
+  --claridad-tinte: 0.24;
+  /* How much of the text color the soft text carries when the window is tinted. */
+  --peso-suave: 78%;
+  color-scheme: dark;
+}
+[data-modo='claro'] {
+  --fondo: #e4e7ea;
+  --vista: #ffffff;
+  --superficie: #fcfcfc;
+  --texto: #232629;
+  --texto-suave: #545d66;
+  --linea: rgb(35 38 41 / 0.15);
+  --linea-fuerte: rgb(35 38 41 / 0.34);
+  --positivo: #1b7a45;
+  --negativo: #bf2f3e;
+  --neutro: #a35200;
+  --sombra: 0 8px 28px rgb(35 38 41 / 0.2);
+  --mezcla-acento: black 38%;
+  --claridad-tinte: 0.9;
+  color-scheme: light;
+}
+
+[data-tema='cachyos'] {
+  --fondo: #182225;
+  --vista: #0f1719;
+  --superficie: #223034;
+  --texto: #eef7f5;
+  --texto-suave: #9bb1ae;
+  --acento: #19d3a8;
+  --sobre-acento: #06231c;
+}
+[data-tema='cachyos'][data-modo='claro'] {
+  --fondo: #dfebe8;
+  --vista: #fbfdfd;
+  --superficie: #ffffff;
+  --texto: #12211f;
+  --texto-suave: #4c625f;
+  --acento: #087a62;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 22%;
+}
+
+/* Neutral gray and panels over black. */
+[data-tema='carbon'] {
+  --fondo: #000000;
+  --vista: #121212;
+  --superficie: #242424;
+  --texto: #ffffff;
+  --texto-suave: #b3b3b3;
+  --acento: #1fdf64;
+  --sobre-acento: #04210e;
+}
+[data-tema='carbon'][data-modo='claro'] {
+  --fondo: #e6e6e6;
+  --vista: #ffffff;
+  --superficie: #f4f4f4;
+  --texto: #121212;
+  --texto-suave: #555555;
+  --acento: #12813a;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 14%;
+}
+
+/* Catppuccin Mocha and Latte (MIT, https://catppuccin.com). */
+[data-tema='catppuccin'] {
+  --fondo: #181825;
+  --vista: #1e1e2e;
+  --superficie: #313244;
+  --texto: #cdd6f4;
+  --texto-suave: #a6adc8;
+  --acento: #cba6f7;
+  --sobre-acento: #1e1e2e;
+}
+[data-tema='catppuccin'][data-modo='claro'] {
+  --fondo: #dce0e8;
+  --vista: #eff1f5;
+  --superficie: #f7f8fa;
+  --texto: #4c4f69;
+  --texto-suave: #565a73;
+  --peso-suave: 94%;
+  --acento: #8839ef;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 16%;
+}
+
+/* Tokyo Night and its day variant (MIT, enkia/tokyo-night-vscode-theme). */
+[data-tema='tokio'] {
+  --fondo: #16161e;
+  --vista: #1a1b26;
+  --superficie: #292e42;
+  --texto: #c0caf5;
+  --texto-suave: #9aa5ce;
+  --acento: #7aa2f7;
+  --sobre-acento: #16161e;
+}
+[data-tema='tokio'][data-modo='claro'] {
+  --fondo: #d0d5e3;
+  --vista: #e9ebf3;
+  --superficie: #f4f5fa;
+  --texto: #343b58;
+  --texto-suave: #4a5278;
+  --acento: #2e6bd0;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 26%;
+}
+
+/* Dracula and Alucard (MIT, https://draculatheme.com). */
+[data-tema='dracula'] {
+  --fondo: #21222c;
+  --vista: #282a36;
+  --superficie: #3a3d4e;
+  --texto: #f8f8f2;
+  --texto-suave: #b8bfd9;
+  --acento: #bd93f9;
+  --sobre-acento: #21222c;
+}
+[data-tema='dracula'][data-modo='claro'] {
+  --fondo: #e6e1f0;
+  --vista: #fffdf9;
+  --superficie: #ffffff;
+  --texto: #1f1f1f;
+  --texto-suave: #56526a;
+  --acento: #644ac9;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 12%;
+}
+
+/* Gruvbox (MIT, morhetz/gruvbox). */
+[data-tema='gruvbox'] {
+  --fondo: #1d2021;
+  --vista: #282828;
+  --superficie: #3c3836;
+  --texto: #ebdbb2;
+  --texto-suave: #bdae93;
+  --acento: #fabd2f;
+  --sobre-acento: #282828;
+}
+[data-tema='gruvbox'][data-modo='claro'] {
+  --fondo: #ebdbb2;
+  --vista: #fbf1c7;
+  --superficie: #fdf6d8;
+  --texto: #3c3836;
+  --texto-suave: #5f564f;
+  --acento: #a04a00;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 14%;
+}
+
+/* Rosé Pine and Dawn (MIT, https://rosepinetheme.com). */
+[data-tema='rosa'] {
+  --fondo: #191724;
+  --vista: #1f1d2e;
+  --superficie: #302d45;
+  --texto: #e0def4;
+  --texto-suave: #a8a4c0;
+  --acento: #ebbcba;
+  --sobre-acento: #191724;
+}
+[data-tema='rosa'][data-modo='claro'] {
+  --fondo: #efe4dc;
+  --vista: #faf4ed;
+  --superficie: #fffaf3;
+  --texto: #464261;
+  --texto-suave: #5d587a;
+  --peso-suave: 94%;
+  --acento: #a8465e;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 14%;
+}
+
+/* Nord (MIT, https://nordtheme.com). */
+[data-tema='nord'] {
+  --fondo: #2e3440;
+  --vista: #272c36;
+  --superficie: #3b4252;
+  --texto: #eceff4;
+  --texto-suave: #b6c0d1;
+  --acento: #88c0d0;
+  --sobre-acento: #242933;
+}
+[data-tema='nord'][data-modo='claro'] {
+  --fondo: #dde3ec;
+  --vista: #f7f9fc;
+  --superficie: #ffffff;
+  --texto: #2e3440;
+  --texto-suave: #4c566a;
+  --acento: #4f719c;
+  --sobre-acento: #ffffff;
+  --mezcla-acento: black 20%;
+}
+
+/* True black, for OLED screens. Dark only. */
+[data-tema='noche'] {
+  --fondo: #000000;
+  --vista: #0a0b0c;
+  --superficie: #17191b;
+  --texto: #f2f3f4;
+  --texto-suave: #a0a6ac;
+  --linea: rgb(255 255 255 / 0.14);
+}
+
+[data-tema='contraste'] {
+  --fondo: #000000;
+  --vista: #000000;
+  --superficie: #000000;
+  --texto: #ffffff;
+  --texto-suave: #ffffff;
+  --linea: rgb(255 255 255 / 0.65);
+  --linea-fuerte: #ffffff;
+  --acento: #ffe14d;
+  --sobre-acento: #000000;
+  --positivo: #7dff9b;
+  --negativo: #ff9c9c;
+  --neutro: #ffc46b;
+}
+[data-tema='contraste'][data-modo='claro'] {
+  --fondo: #ffffff;
+  --vista: #ffffff;
+  --superficie: #ffffff;
+  --texto: #000000;
+  --texto-suave: #000000;
+  --linea: rgb(0 0 0 / 0.65);
+  --linea-fuerte: #000000;
+  --acento: #0b3fc4;
+  --sobre-acento: #ffffff;
+  --positivo: #00591f;
+  --negativo: #8c0015;
+  --neutro: #6b3800;
+  --mezcla-acento: black 10%;
+}
+
+/* What is calculated from the palette, and the measurements. */
+:root {
+  --acento-texto: color-mix(in oklab, var(--acento), var(--mezcla-acento));
+  --acento-relleno: var(--acento);
+  --acento-tenue: color-mix(in srgb, var(--acento) 22%, transparent);
+  --acento-borde: color-mix(in srgb, var(--acento) 70%, transparent);
+  --resalte: color-mix(in srgb, var(--texto) 8%, transparent);
+
+  /* Controls, cards, tabs and covers. */
+  --radio: 6px;
+  --radio-panel: 10px;
+  --radio-pestana: 8px;
+  --radio-caratula: 6px;
+  --hueco: 8px;
+  --marco: 44px;
+  --barra: 84px;
+  --riel: 84px;
+  --fila: 54px;
+  --margen: 24px;
+}
+:root[data-esquinas='rectas'] {
+  --radio: 2px;
+  --radio-panel: 2px;
+  --radio-pestana: 2px;
+  --radio-caratula: 0px;
+}
+:root[data-esquinas='redondas'] {
+  --radio: 10px;
+  --radio-panel: 18px;
+  --radio-pestana: 99px;
+  --radio-caratula: 12px;
+}
+:root[data-paneles='unidos'] {
+  --hueco: 0px;
+  --radio-panel: 0px;
+}
+:root[data-lateral='ancha'] {
+  --riel: 208px;
+}
+:root[data-densidad='compacta'] {
+  --fila: 46px;
+  --margen: 16px;
+}
+:root[data-densidad='amplia'] {
+  --fila: 64px;
+  --margen: 32px;
+}

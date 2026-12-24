@@ -1,0 +1,858 @@
+/* ---------------------------------------------------------------- Window frame */
+
+/* The only things outside the content: moving the window, the sidebar and search. */
+.marco {
+  --botones-ventana: 0px;
+  grid-area: marco;
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* The same gap on both sides: the search sits at the center of the window. */
+  padding: 0 max(52px, var(--botones-ventana));
+}
+.marco.integrado {
+  --botones-ventana: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 12px);
+  app-region: drag;
+}
+.marco button {
+  app-region: no-drag;
+}
+.marco > .boton-icono {
+  position: absolute;
+  left: 8px;
+}
+.marco-buscar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(420px, 100%);
+  height: 32px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pestana);
+  background: var(--resalte);
+  color: var(--texto-suave);
+}
+.marco-buscar:hover {
+  border-color: var(--acento-borde);
+  color: var(--texto);
+}
+.marco-buscar span {
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- Rail */
+
+.riel {
+  grid-area: riel;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: var(--riel);
+  padding: 2px 8px 8px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.riel-destino {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 9px 2px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pestana);
+  color: var(--texto-suave);
+  font-size: 11.5px;
+  line-height: 1.2;
+  text-align: center;
+}
+.riel-destino:hover {
+  background: var(--resalte);
+  color: var(--texto);
+}
+.riel-destino[aria-current] {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+  color: var(--texto);
+}
+.riel-destino.al-final {
+  margin-top: auto;
+}
+:root[data-lateral='ancha'] .riel-destino {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 42px;
+  padding: 0 14px;
+  font-size: 14px;
+  text-align: left;
+}
+/* Your playlists, between the sections and Settings. They scroll, not the whole sidebar. */
+.riel:has(.riel-listas) {
+  overflow: hidden;
+}
+.riel-listas {
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+  padding: 6px 0;
+  border-block: 1px solid var(--linea);
+  overflow: hidden auto;
+}
+.riel-listas h2 {
+  position: sticky;
+  z-index: 1;
+  top: -6px;
+  padding: 8px 14px 4px;
+  background: var(--fondo);
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 600;
+}
+.riel-listas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.riel-lista {
+  position: relative;
+}
+.riel-lista-abrir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  text-align: left;
+}
+.riel-lista:hover .riel-lista-abrir {
+  background: var(--resalte);
+}
+.riel-lista-abrir[aria-current] {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+}
+.riel-lista-imagen {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: calc(var(--radio) * 0.7);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  overflow: hidden;
+}
+.riel-lista-imagen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.riel-lista-nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.riel-lista:is(:hover, :focus-within) .riel-lista-nombre {
+  padding-right: 30px;
+}
+.riel-lista-poner {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--acento-relleno);
+  color: var(--sobre-acento);
+  opacity: 0;
+  translate: 0 -50%;
+}
+.riel-lista:hover .riel-lista-poner,
+.riel-lista-poner:focus-visible {
+  opacity: 1;
+}
+.riel-lista-poner:focus-visible {
+  outline-offset: 2px;
+}
+
+/* The pill shape of "All round" only suits elongated things. */
+:root[data-esquinas='redondas']:not([data-lateral='ancha']) .riel-destino {
+  border-radius: 16px;
+}
+
+/* ---------------------------------------------------------------- Header of each screen */
+
+.encabezado {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 16px var(--margen) 12px;
+}
+/* The width that counts is the card's: the panel and the sidebar take space from it. */
+.pantalla {
+  container: pantalla / inline-size;
+}
+.encabezado h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 32px;
+}
+.encabezado-compacto {
+  padding-block: 10px;
+  padding-inline: 12px;
+}
+.grupo {
+  display: flex;
+}
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* On its own row, under the title. */
+.pestanas-debajo {
+  flex-basis: 100%;
+}
+.pestana {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pestana);
+  background: var(--resalte);
+  color: var(--texto);
+  white-space: nowrap;
+}
+.pestana .icono {
+  color: var(--texto-suave);
+}
+.pestana:hover {
+  background: color-mix(in srgb, var(--texto) 14%, transparent);
+}
+.pestana:is([aria-current], [aria-pressed='true']) {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+}
+.pestana:is([aria-current], [aria-pressed='true']) .icono {
+  color: var(--acento-texto);
+}
+/* Without room, only the icons. The name is kept for screen readers. */
+@container pantalla (width < 660px) {
+  .pestana:has(.icono) {
+    padding: 0 9px;
+  }
+  .pestana .icono + span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@container pantalla (width < 460px) {
+  .encabezado {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .encabezado-compacto {
+    padding-inline: 6px;
+  }
+  .pestanas {
+    gap: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------- Screens */
+
+.pantalla {
+  grid-area: pantalla;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 var(--hueco) 0 0;
+}
+/* Without a sidebar, the card itself moves away from the edge. */
+.app:not(:has(> .riel)) > .pantalla {
+  margin-left: var(--hueco);
+}
+:root[data-paneles='unidos'] .app:has(> .riel) > .pantalla {
+  border-left: 1px solid var(--linea);
+}
+
+.hueco-apple {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--vista);
+  overflow: hidden;
+}
+.hueco-apple > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cargando {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--texto-suave);
+}
+
+.franja {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 12px 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: var(--radio);
+  background: var(--acento-tenue);
+}
+.franja p {
+  flex: 1;
+}
+.franja-aviso {
+  background: color-mix(in srgb, var(--neutro) 20%, transparent);
+}
+
+.vacio {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+.vacio > .icono {
+  color: var(--texto-suave);
+}
+.vacio h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.vacio p {
+  max-width: 46ch;
+  margin-bottom: 8px;
+  color: var(--texto-suave);
+}
+
+/* ---------------------------------------------------------------- Settings */
+
+.ajustes {
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) auto / 212px minmax(0, 1fr);
+  min-height: 0;
+}
+.ajustes-indice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 8px 16px 12px;
+  overflow-y: auto;
+}
+.indice-destino {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  text-align: left;
+}
+.indice-destino:hover {
+  background: var(--resalte);
+}
+.indice-destino[aria-current] {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+}
+.ajustes-contenido {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  padding: 4px 32px 32px 24px;
+  border-left: 1px solid var(--linea);
+  overflow-y: auto;
+}
+.ajustes-contenido > * {
+  max-width: 720px;
+}
+.indice-pie {
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 2;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 12px 24px 16px;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+.ajustes-contenido h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.ajustes-contenido h3 {
+  margin: 26px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+@container pantalla (width < 700px) {
+  .ajustes {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  .ajustes-indice {
+    flex-direction: row;
+    padding: 2px 14px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .indice-destino {
+    white-space: nowrap;
+  }
+  .indice-pie {
+    grid-row: 3;
+    padding: 6px 16px;
+  }
+  .ajustes-contenido {
+    grid-row: 2;
+    grid-column: 1;
+    padding: 4px 16px 16px;
+    border-left: 0;
+  }
+}
+
+.temas {
+  /* Inside each sample, `--texto` is that theme's. */
+  --texto-pagina: var(--texto);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0 20px;
+  border-bottom: 1px solid var(--linea);
+}
+.temas legend {
+  padding: 0;
+}
+.tema {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 13px;
+}
+.tema input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+/* A little window, with the real colors of each theme. */
+.tema-muestra {
+  display: grid;
+  grid-template: 1fr 13px / 16px 1fr;
+  gap: 4px;
+  width: 116px;
+  height: 74px;
+  padding: 5px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  overflow: hidden;
+}
+.tema-muestra i {
+  border-radius: 3px;
+}
+.tema-muestra i:nth-child(1) {
+  background: linear-gradient(var(--acento) 0 10px, var(--superficie) 0);
+}
+.tema-muestra i:nth-child(2) {
+  background:
+    linear-gradient(var(--texto), var(--texto)) no-repeat 6px 8px / 34px 5px,
+    linear-gradient(var(--texto-suave), var(--texto-suave)) no-repeat 6px 18px / 52px 3px,
+    var(--vista);
+}
+.tema-muestra i:nth-child(3) {
+  grid-column: 1 / -1;
+  align-self: center;
+  height: 3px;
+  background: linear-gradient(90deg, var(--acento) 42%, var(--linea-fuerte) 0);
+}
+.tema {
+  color: var(--texto-pagina);
+}
+.tema input:checked + .tema-muestra {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+.tema input:focus-visible + .tema-muestra {
+  outline: 2px solid var(--texto-pagina);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- Summaries and buttons */
+
+.resumen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radio);
+}
+.resumen-bien {
+  background: color-mix(in srgb, var(--positivo) 18%, transparent);
+}
+.resumen-mal {
+  background: color-mix(in srgb, var(--neutro) 18%, transparent);
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+/* ---------------------------------------------------------------- Notices */
+
+.avisos {
+  grid-area: avisos;
+}
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 4px 8px 4px 14px;
+  border-top: 1px solid var(--linea);
+  background: var(--superficie);
+}
+.aviso p {
+  flex: 1;
+}
+.aviso-error > .icono {
+  color: var(--negativo);
+}
+.aviso-aviso > .icono {
+  color: var(--neutro);
+}
+.aviso-info > .icono {
+  color: var(--acento-texto);
+}
+
+/* ---------------------------------------------------------------- Playback bar */
+
+.barra {
+  grid-area: barra;
+  position: relative;
+  display: grid;
+  /* The controls, in the center; if there is no room, the title gives way and the buttons never overlap. */
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: var(--barra);
+  padding: 0 14px;
+}
+:root[data-paneles='unidos'] .barra {
+  border-top: 1px solid var(--linea);
+}
+.caratula {
+  display: grid;
+  place-items: center;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  overflow: hidden;
+}
+.caratula img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.barra-inicio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.barra-abrir {
+  flex: none;
+  border-radius: var(--radio-caratula);
+}
+.barra-caratula {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radio-caratula);
+}
+.barra-abrir:hover .barra-caratula {
+  filter: brightness(1.12);
+}
+
+.barra-centro {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+.barra-tiempo {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 8px;
+  width: clamp(220px, 38vw, 560px);
+  color: var(--texto-suave);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.barra-tiempo span:first-child {
+  text-align: right;
+}
+.progreso {
+  height: 18px;
+}
+/* As in a video player: the knob only appears when it is about to be touched. */
+.progreso::-webkit-slider-thumb {
+  opacity: 0;
+}
+.progreso:hover:enabled::-webkit-slider-thumb,
+.progreso:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+/* "Line" progress: the top edge of the bar, from side to side. */
+:root[data-progreso='linea'] .barra > .progreso {
+  --grosor: 3px;
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 14px;
+}
+:root[data-progreso='linea'] .barra > .progreso::-webkit-slider-runnable-track {
+  align-self: start;
+  border-radius: 0;
+}
+:root[data-progreso='linea'] .barra > .progreso:is(:hover:enabled, :focus-visible) {
+  --grosor: 6px;
+}
+:root[data-progreso='linea'] .barra > .progreso:focus-visible {
+  outline-offset: -1px;
+}
+
+.barra-pista {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  padding-left: 8px;
+}
+.barra-titulo,
+.barra-artista {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.barra-titulo {
+  font-size: 15px;
+  font-weight: 600;
+}
+.barra-artista {
+  color: var(--texto-suave);
+}
+.barra-inicio > .boton-icono {
+  flex: none;
+}
+.tiempos {
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.explicita {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--texto) 20%, transparent);
+  font-size: 10px;
+  line-height: 15px;
+  text-decoration: none;
+  vertical-align: 2px;
+}
+
+.barra-extra {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.volumen {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.deslizador-volumen {
+  width: 104px;
+}
+@media (width < 860px) {
+  .deslizador-volumen,
+  .transporte .secundario {
+    display: none;
+  }
+  .barra-tiempo {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 6px;
+    width: clamp(170px, 30vw, 260px);
+  }
+}
+@media (width < 900px) {
+  .barra-inicio .prescindible {
+    display: none;
+  }
+}
+@media (width < 700px) {
+  .barra-extra .prescindible {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Equalizer */
+
+.ecualizador .fila {
+  border-bottom: 0;
+}
+.ecu-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.ecu-panel {
+  position: relative;
+  padding: 10px 0 8px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--fondo);
+}
+.ecu-panel.apagado {
+  opacity: 0.45;
+}
+.ecu-curva {
+  position: absolute;
+  /* Matches the travel of the controls: from +12 to -12 dB. */
+  inset: 34px 0 auto;
+  width: 100%;
+  height: 170px;
+  pointer-events: none;
+}
+.ecu-curva line {
+  stroke: var(--linea);
+  stroke-dasharray: 2 5;
+  vector-effect: non-scaling-stroke;
+}
+.ecu-curva .cero {
+  stroke: var(--linea-fuerte);
+  stroke-dasharray: none;
+}
+.ecu-curva polygon {
+  fill: var(--acento-tenue);
+}
+.ecu-curva polyline {
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.ecu-bandas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.ecu-banda {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--texto-suave);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ecu-banda output {
+  height: 20px;
+  color: var(--texto);
+}
+.ecu-banda input {
+  appearance: none;
+  width: 26px;
+  height: 170px;
+  margin: 0;
+  background: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+.ecu-banda input::-webkit-slider-runnable-track {
+  width: 3px;
+  margin: 0 auto;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--texto) 18%, transparent);
+}
+.ecu-banda input::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 12px;
+  margin-left: -9.5px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 4px;
+  background: var(--texto);
+}
+.ecu-banda input:enabled:is(:hover, :focus-visible)::-webkit-slider-thumb {
+  background: var(--acento);
+}
+.ecualizador > .nota {
+  margin-top: 8px;
+}
+
+.auriculares {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linea);
+}
+.auriculares summary,
+.ilegibles summary {
+  font-weight: 600;
+}
+.ilegibles {
+  margin-top: 16px;
+}
+.ilegibles ul {
+  max-height: 200px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 12.5px;
+}
+.ilegibles li {
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.auriculares textarea {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+  font:
+    13px/1.5 ui-monospace,
+    'Hack',
+    monospace;
+}

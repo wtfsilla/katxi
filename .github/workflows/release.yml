@@ -1,0 +1,39 @@
+name: Release
+
+# Creates the GitHub release with packages already built and tested: Arch, .deb, .rpm and AppImage. Started
+# by hand, in Actions → Release → Run workflow. The number comes from package.json.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    name: Packages
+    uses: ./.github/workflows/packages.yml
+
+  release:
+    name: GitHub release
+    needs: [packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: files
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          node .github/release-notes.mjs "$version" > notes.md
+          (cd files && sha256sum -- * > SHA256SUMS)
+          gh release create "v$version" files/* --target "$GITHUB_SHA" --title "katxi $version" --notes-file notes.md

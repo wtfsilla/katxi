@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Solo rellenos: GNOME cambia el color de estos, no el de los trazos. La clase es la que busca Plasma. -->
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text { color: #232629; }</style>
+  <g class="ColorScheme-Text" fill="currentColor">
+    <rect x="1.15" y="5.75" width="1.7" height="4.5" rx=".85"/>
+    <rect x="4.15" y="2.15" width="1.7" height="11.7" rx=".85"/>
+    <rect x="-.85" y="-.85" width="7.85" height="1.7" rx=".85" transform="translate(6.9 8) rotate(-45.7)"/>
+    <rect x="-.85" y="-.85" width="7.85" height="1.7" rx=".85" transform="translate(6.9 8) rotate(45.7)"/>
+    <rect x="13.15" y="5.75" width="1.7" height="4.5" rx=".85"/>
+  </g>
+</svg>

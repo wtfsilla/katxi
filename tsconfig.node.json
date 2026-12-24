@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2024", "DOM", "DOM.Iterable"], "types": ["node", "electron"] },
+  "include": ["src/main", "src/preload", "src/apple", "src/shared", "electron.vite.config.ts"]
+}

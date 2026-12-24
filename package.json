@@ -1,0 +1,54 @@
+{
+  "name": "katxi",
+  "productName": "katxi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop music player for Linux, with Apple Music and your own files.",
+  "license": "GPL-3.0-or-later",
+  "repository": "github:wtfsilla/katxi",
+  "author": "wtfsilla",
+  "homepage": "https://github.com/wtfsilla/katxi",
+  "main": "out/main/index.cjs",
+  "desktopName": "io.github.wtfsilla.katxi.desktop",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "setup": "install-electron",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "npm run build && electron .",
+    "demo": "npm run build && electron . --demo",
+    "types": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
+    "package": "npm run build && electron-builder --linux dir --config packaging/electron-builder.mjs",
+    "appimage": "npm run build && electron-builder --linux AppImage --config packaging/electron-builder.mjs"
+  },
+  "devDependencies": {
+    "@jellybrick/dbus-next": "^0.11.4",
+    "@preact/signals": "^2.12.0",
+    "@types/node": "^24.19.5",
+    "electron": "github:castlabs/electron-releases#v45.5.0+wvcus",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "lucide-static": "^1.96.0",
+    "music-metadata": "^13.6.5",
+    "preact": "^11.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "tar": "^8.1.12",
+      "semver": "^7.8.6",
+      "minimatch": "^11.0.22"
+    },
+    "node-gyp": {
+      "tar": "^8.1.12"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.22"
+    }
+  }
+}

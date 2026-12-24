@@ -1,0 +1,313 @@
+/* ---------------------------------------------------------------- Buttons */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 13px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  white-space: nowrap;
+}
+.boton:hover:enabled {
+  border-color: var(--acento);
+}
+.boton:active:enabled {
+  background: var(--acento-tenue);
+}
+.boton-principal {
+  border-color: transparent;
+  background: var(--acento-relleno);
+  color: var(--sobre-acento);
+  font-weight: 600;
+}
+.boton-principal:hover:enabled {
+  background: color-mix(in oklab, var(--acento-relleno), var(--sobre-acento) 12%);
+}
+.boton-principal:active:enabled {
+  background: color-mix(in oklab, var(--acento), var(--fondo) 18%);
+}
+
+.boton-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+}
+.boton-icono:hover:enabled {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+}
+.boton-icono:active:enabled {
+  background: color-mix(in srgb, var(--acento) 38%, transparent);
+}
+.boton-icono[aria-pressed='true'] {
+  color: var(--acento-texto);
+}
+
+:is(.boton, .boton-icono, .pestana):disabled {
+  opacity: 0.38;
+}
+
+/* ---------------------------------------------------------------- Slider */
+
+.deslizador {
+  --grosor: 4px;
+  --pomo: 14px;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: none;
+}
+.deslizador::-webkit-slider-runnable-track {
+  height: var(--grosor);
+  border-radius: 99px;
+  background: linear-gradient(var(--acento), var(--acento)) no-repeat 0 / calc(var(--parte) * 100%) 100%
+    color-mix(in srgb, var(--texto) 22%, transparent);
+}
+.deslizador::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--pomo);
+  height: var(--pomo);
+  margin-top: calc((var(--grosor) - var(--pomo)) / 2);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 50%;
+  background: var(--texto);
+}
+:root[data-modo='claro'] .deslizador::-webkit-slider-thumb {
+  background: #ffffff;
+}
+.deslizador:hover:enabled::-webkit-slider-thumb,
+.deslizador:focus-visible::-webkit-slider-thumb {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 4px var(--acento-tenue);
+}
+.deslizador:disabled::-webkit-slider-thumb {
+  visibility: hidden;
+}
+
+/* ---------------------------------------------------------------- Forms */
+
+.interruptor {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--texto) 14%, transparent);
+  transition: background 0.12s;
+}
+.interruptor::before {
+  content: '';
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--texto);
+  transition: transform 0.12s;
+}
+.interruptor:checked {
+  border-color: transparent;
+  background: var(--acento);
+}
+.interruptor:checked::before {
+  background: var(--sobre-acento);
+  transform: translateX(18px);
+}
+
+.selector,
+.texto {
+  min-width: 190px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+.selector {
+  appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23889' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+.selector:hover,
+.texto:hover {
+  border-color: var(--acento);
+}
+.selector option {
+  background: var(--superficie);
+  color: var(--texto);
+}
+.texto {
+  user-select: text;
+}
+.texto-corto {
+  min-width: 0;
+  width: 64px;
+  text-align: center;
+}
+.texto:invalid {
+  border-color: var(--negativo);
+}
+.acentos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.acento {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color);
+}
+.acento[aria-pressed='true'] {
+  outline: 2px solid var(--texto);
+  outline-offset: 2px;
+}
+.color {
+  width: 64px;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 56px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.fila:last-child {
+  border-bottom: 0;
+}
+.fila-texto {
+  max-width: 52ch;
+}
+.fila-texto p,
+.nota {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.fila-control {
+  flex: none;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 7px;
+  border: 1px solid var(--linea-fuerte);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--superficie);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: center;
+}
+.atajos > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0 6px 16px;
+}
+.atajos dd {
+  display: flex;
+  gap: 4px;
+}
+
+.fila-boton {
+  justify-content: flex-end;
+}
+.lista-atajos {
+  margin-top: 10px;
+}
+.lista-atajos > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  border-bottom: 1px solid var(--linea);
+}
+.atajo-tecla {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+}
+.atajo-tecla kbd {
+  color: var(--texto);
+}
+.atajo-tecla:hover,
+.atajo-tecla.grabando {
+  border-color: var(--acento-borde);
+  background: var(--acento-tenue);
+}
+
+/* ---------------------------------------------------------------- Transport */
+
+.transporte {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.transporte .secundario:not([aria-pressed='true']) {
+  color: var(--texto-suave);
+}
+.boton-reproducir {
+  width: 44px;
+  height: 44px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: var(--texto);
+  color: var(--fondo);
+}
+.boton-reproducir.ocupado {
+  position: relative;
+}
+/* A ring that spins while the song arrives. It waits a little: it is almost never necessary to see it. */
+.boton-reproducir.ocupado::after {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--acento);
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: '';
+  opacity: 0;
+  animation:
+    girar 0.9s linear infinite,
+    aparecer 0.2s 0.4s forwards;
+}
+@keyframes girar {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes aparecer {
+  to {
+    opacity: 1;
+  }
+}
+.boton-reproducir:hover:enabled {
+  border-color: transparent;
+  background: var(--acento-relleno);
+  color: var(--sobre-acento);
+}

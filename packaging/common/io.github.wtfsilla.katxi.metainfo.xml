@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wtfsilla.katxi</id>
+  <name>katxi</name>
+  <summary>Listen to Apple Music and your own files</summary>
+  <summary xml:lang="es">Escucha Apple Music y tus propios archivos</summary>
+  <summary xml:lang="gl">Escoita Apple Music e os teus propios ficheiros</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.wtfsilla">
+    <name>wtfsilla</name>
+  </developer>
+  <description>
+    <p>A desktop music player for Linux with Apple Music, your own files, synced lyrics, an equalizer and a miniplayer.</p>
+    <p xml:lang="es">Un reproductor de música para Linux con Apple Music, tus propios archivos, letras sincronizadas, ecualizador y miniplayer.</p>
+    <p xml:lang="gl">Un reprodutor de música para Linux con Apple Music, os teus propios ficheiros, letras sincronizadas, ecualizador e minirreprodutor.</p>
+    <p>Apple Music plays through Apple's official web player and needs an active subscription. This project is not affiliated with Apple.</p>
+    <p xml:lang="es">Apple Music suena con el reproductor web oficial de Apple y necesita una suscripción activa. Este proyecto no tiene relación con Apple.</p>
+    <p xml:lang="gl">Apple Music soa co reprodutor web oficial de Apple e precisa unha subscrición activa. Este proxecto non ten relación con Apple.</p>
+  </description>
+  <launchable type="desktop-id">io.github.wtfsilla.katxi.desktop</launchable>
+  <url type="homepage">https://github.com/wtfsilla/katxi</url>
+  <url type="bugtracker">https://github.com/wtfsilla/katxi/issues</url>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.0" date="2026-12-24">
+      <description>
+        <p>First public version.</p>
+        <p xml:lang="es">Primera versión pública.</p>
+        <p xml:lang="gl">Primeira versión pública.</p>
+      </description>
+    </release>
+  </releases>
+</component>

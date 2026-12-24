@@ -1,0 +1,47 @@
+# Maintainer: wtfsilla
+# Built from this very copy of the repository, with whatever is in the last commit:
+#   cd packaging/arch && makepkg -si
+# To update, after `git pull`: makepkg -sifC (the number may not change between commits, and without -f the
+# old one is reinstalled).
+pkgname=katxi
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Music player with Apple Music and your own files'
+arch=('x86_64')
+url='https://github.com/wtfsilla/katxi'
+license=('GPL-3.0-or-later')
+depends=(
+  'alsa-lib' 'at-spi2-core' 'bash' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme'
+  'libcups' 'libpulse' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
+  'libxrandr' 'mesa' 'mpv' 'nspr' 'nss' 'pango' 'systemd-libs' 'xdg-utils'
+)
+makedepends=('git' 'nodejs>=22.12' 'npm')
+optdepends=(
+  'pipewire: equalizer'
+  'pipewire-pulse: choosing the sound output'
+  'kwallet: storing Last.fm and ListenBrainz keys encrypted on KDE'
+  'gnome-keyring: storing Last.fm and ListenBrainz keys encrypted on GNOME'
+  'xdg-desktop-portal: global shortcuts, accent color and sleep'
+)
+# The Electron binary comes ready to use: touching it could only break it.
+options=('!strip' '!debug')
+source=("katxi::git+file://${startdir}/../..")
+sha256sums=('SKIP')
+
+prepare() {
+  cd katxi
+  export npm_config_cache="$srcdir/npm"
+  npm ci --no-audit --no-fund
+  npm run setup
+}
+
+build() {
+  cd katxi
+  export npm_config_cache="$srcdir/npm"
+  npm run package
+}
+
+package() {
+  cd katxi
+  bash packaging/common/install.sh "$pkgdir" /usr/share/licenses/katxi
+}

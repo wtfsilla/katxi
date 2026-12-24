@@ -1,0 +1,15 @@
+name: Set up katxi
+description: Node, dependencies and the castLabs Electron, cached.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: npm
+    - uses: actions/cache@v6
+      with:
+        path: ~/.cache/electron
+        key: electron-${{ hashFiles('package-lock.json') }}
+    - shell: bash
+      run: npm ci --no-audit --no-fund && npm run setup

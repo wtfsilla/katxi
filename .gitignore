@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+*.log
+*.tsbuildinfo
+packaging/arch/katxi/
+packaging/arch/src/
+packaging/arch/pkg/
+packaging/arch/*.pkg.tar.*
